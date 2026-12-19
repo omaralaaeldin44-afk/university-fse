@@ -1,0 +1,381 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme inline {
+  --font-display: "El Messiri", "IBM Plex Sans Arabic", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-sea: var(--sea);
+  --color-sand: var(--sand);
+  --color-terracotta: var(--terracotta);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-success: var(--success);
+  --color-alert: var(--alert);
+  --color-alert-foreground: var(--alert-foreground);
+}
+
+:root {
+  --radius: 1rem;
+  /* Alexandria palette: deep Mediterranean navy, sand stone, gold, terracotta */
+  --background: oklch(0.982 0.01 85);
+  --foreground: oklch(0.22 0.05 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.05 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.05 258);
+  --primary: oklch(0.32 0.1 258);
+  --primary-foreground: oklch(0.985 0.01 85);
+  --secondary: oklch(0.95 0.025 85);
+  --secondary-foreground: oklch(0.28 0.08 258);
+  --muted: oklch(0.955 0.015 85);
+  --muted-foreground: oklch(0.47 0.035 258);
+  --accent: oklch(0.93 0.05 85);
+  --accent-foreground: oklch(0.28 0.08 258);
+  --destructive: oklch(0.577 0.215 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.02 85);
+  --input: oklch(0.9 0.02 85);
+  --ring: oklch(0.74 0.14 78);
+  --gold: oklch(0.78 0.14 78);
+  --gold-foreground: oklch(0.22 0.05 258);
+  --sea: oklch(0.6 0.12 230);
+  --sand: oklch(0.93 0.035 80);
+  --terracotta: oklch(0.62 0.15 40);
+  --ink: oklch(0.2 0.06 258);
+  --ink-foreground: oklch(0.97 0.01 85);
+  --success: oklch(0.62 0.14 155);
+  --alert: oklch(0.72 0.17 55);
+  --alert-foreground: oklch(0.2 0.05 258);
+  --chart-1: oklch(0.32 0.1 258);
+  --chart-2: oklch(0.78 0.14 78);
+  --chart-3: oklch(0.6 0.12 230);
+  --chart-4: oklch(0.62 0.15 40);
+  --chart-5: oklch(0.62 0.14 155);
+  --sidebar: oklch(0.982 0.01 85);
+  --sidebar-foreground: oklch(0.22 0.05 258);
+  --sidebar-primary: oklch(0.32 0.1 258);
+  --sidebar-primary-foreground: oklch(0.985 0.01 85);
+  --sidebar-accent: oklch(0.95 0.025 85);
+  --sidebar-accent-foreground: oklch(0.28 0.08 258);
+  --sidebar-border: oklch(0.9 0.02 85);
+  --sidebar-ring: oklch(0.74 0.14 78);
+
+  --gradient-hero: linear-gradient(180deg, oklch(0.2 0.06 258 / 0.35) 0%, oklch(0.2 0.06 258 / 0.55) 55%, oklch(0.2 0.06 258 / 0.92) 100%);
+  --gradient-gold: linear-gradient(120deg, oklch(0.84 0.13 85), oklch(0.72 0.15 65));
+  --gradient-sea: linear-gradient(135deg, oklch(0.32 0.1 258), oklch(0.5 0.13 235));
+  --gradient-card-overlay: linear-gradient(180deg, transparent 30%, oklch(0.2 0.06 258 / 0.9) 100%);
+  --shadow-soft: 0 10px 40px -15px oklch(0.32 0.1 258 / 0.25);
+  --shadow-lift: 0 30px 60px -25px oklch(0.32 0.1 258 / 0.45);
+  --shadow-gold: 0 12px 40px -10px oklch(0.78 0.14 78 / 0.6);
+}
+
+/* Dark theme */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.19 0.025 258);
+  --foreground: oklch(0.94 0.012 85);
+  --card: oklch(0.24 0.03 258);
+  --card-foreground: oklch(0.94 0.012 85);
+  --popover: oklch(0.24 0.03 258);
+  --popover-foreground: oklch(0.94 0.012 85);
+  --primary: oklch(0.78 0.12 78);
+  --primary-foreground: oklch(0.2 0.05 258);
+  --secondary: oklch(0.28 0.03 258);
+  --secondary-foreground: oklch(0.92 0.015 85);
+  --muted: oklch(0.27 0.025 258);
+  --muted-foreground: oklch(0.72 0.02 85);
+  --accent: oklch(0.32 0.045 258);
+  --accent-foreground: oklch(0.94 0.012 85);
+  --destructive: oklch(0.62 0.19 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.36 0.025 258);
+  --input: oklch(0.36 0.025 258);
+  --ring: oklch(0.78 0.12 78);
+  --gold: oklch(0.8 0.14 78);
+  --gold-foreground: oklch(0.2 0.05 258);
+  --sea: oklch(0.62 0.12 230);
+  --sand: oklch(0.28 0.035 258);
+  --terracotta: oklch(0.7 0.14 40);
+  --ink: oklch(0.13 0.03 258);
+  --ink-foreground: oklch(0.94 0.012 85);
+  --success: oklch(0.7 0.14 155);
+  --alert: oklch(0.78 0.15 55);
+  --alert-foreground: oklch(0.18 0.03 258);
+  --sidebar: oklch(0.19 0.025 258);
+  --sidebar-foreground: oklch(0.94 0.012 85);
+  --sidebar-primary: oklch(0.78 0.12 78);
+  --sidebar-primary-foreground: oklch(0.2 0.05 258);
+  --sidebar-accent: oklch(0.28 0.03 258);
+  --sidebar-accent-foreground: oklch(0.94 0.012 85);
+  --sidebar-border: oklch(0.36 0.025 258);
+  --sidebar-ring: oklch(0.78 0.12 78);
+  --gradient-hero: linear-gradient(180deg, oklch(0.13 0.03 258 / 0.4) 0%, oklch(0.13 0.03 258 / 0.72) 55%, oklch(0.13 0.03 258 / 0.96) 100%);
+  --gradient-sea: linear-gradient(135deg, oklch(0.22 0.06 258), oklch(0.35 0.1 235));
+  --gradient-card-overlay: linear-gradient(180deg, transparent 20%, oklch(0.13 0.03 258 / 0.94) 100%);
+}
+.dark img:not([data-keep-original]) { color-scheme: light; }
+
+/* Dark mode legibility. Text written on the photo/navy surfaces (header, page heroes, cards over
+   pictures, sea gradients) uses "primary-foreground", which is white in the light theme; in the dark
+   theme it must stay white too. Only on the gold "primary" surfaces (buttons, badges) is it dark. */
+.dark {
+  --primary-foreground: oklch(0.98 0.005 85);
+  --foreground: oklch(0.97 0.008 85);
+  --card-foreground: oklch(0.97 0.008 85);
+  --popover-foreground: oklch(0.97 0.008 85);
+  --secondary-foreground: oklch(0.96 0.01 85);
+  --accent-foreground: oklch(0.97 0.008 85);
+  --muted-foreground: oklch(0.86 0.015 85);
+  --sidebar-foreground: oklch(0.97 0.008 85);
+  --sidebar-accent-foreground: oklch(0.97 0.008 85);
+}
+.dark :is(.bg-primary, [class*="bg-primary "], [class*="bg-primary/"], [class$="bg-primary"]) {
+  --primary-foreground: oklch(0.2 0.05 258);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    font-size: calc(16px * var(--font-scale, 1));
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+  }
+}
+
+/* Arabic letters are joined: extra or negative letter-spacing pulls them apart, so the RTL site
+   uses none (outside the layers, so it wins over the tracking-* utilities). */
+[dir="rtl"] :is(.tracking-tighter, .tracking-tight, .tracking-wide, .tracking-wider, .tracking-widest) {
+  letter-spacing: normal;
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-gradient-hero { background: var(--gradient-hero); }
+@utility bg-gradient-gold { background: var(--gradient-gold); }
+@utility bg-gradient-sea { background: var(--gradient-sea); }
+@utility bg-card-overlay { background: var(--gradient-card-overlay); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-lift { box-shadow: var(--shadow-lift); }
+@utility shadow-gold { box-shadow: var(--shadow-gold); }
+
+@utility pattern-arabesque {
+  background-image:
+    radial-gradient(circle at 25% 25%, oklch(0.78 0.14 78 / 0.18) 2px, transparent 2.5px),
+    radial-gradient(circle at 75% 75%, oklch(0.78 0.14 78 / 0.18) 2px, transparent 2.5px);
+  background-size: 28px 28px;
+}
+
+@utility animate-kenburns { animation: kenburns 22s ease-in-out infinite alternate; }
+@utility animate-float { animation: float 6s ease-in-out infinite; }
+@utility animate-float-slow { animation: float 10s ease-in-out infinite; }
+@utility animate-marquee { animation: marquee 40s linear infinite; }
+@utility animate-shine { animation: shine 3.5s ease-in-out infinite; }
+@utility animate-pulse-ring { animation: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite; }
+@utility animate-spin-slow { animation: spin 30s linear infinite; }
+@utility animate-flash { animation: flash 1.6s ease-in-out infinite; }
+
+@keyframes kenburns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.15) translate(-2%, -2%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(3deg); }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.78 0.14 78 / 0.7); }
+  100% { box-shadow: 0 0 0 18px oklch(0.78 0.14 78 / 0); }
+}
+@keyframes flash {
+  0%, 100% { background-color: var(--alert); }
+  50% { background-color: oklch(0.85 0.15 85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The manual motion switch must also cancel smooth scrolling. */
+.reduce-motion {
+  scroll-behavior: auto !important;
+}
+.dark .text-destructive { color: oklch(0.74 0.16 25); }
+
+/* Dark mode: a few printable "paper" tables (schedules, exam timetable, deaf-support cards) use fixed
+   white/slate colours. On screen in the dark theme they follow the dark surfaces with white text;
+   printing keeps the white paper. */
+@media screen {
+  .dark :is(.bg-white, [class*="bg-white/"]) { background-color: var(--card); }
+  .dark .bg-slate-100 { background-color: var(--muted); }
+  .dark :is(.text-black, .text-slate-900, .text-slate-800) { color: var(--foreground); }
+  .dark :is(.text-slate-600, .text-slate-500) { color: var(--muted-foreground); }
+  .dark :is(.border-slate-800, .border-slate-500) { border-color: oklch(0.6 0.02 258); }
+  /* Solid status colours behind white text. */
+  .dark .bg-success { background-color: oklch(0.5 0.12 155); }
+  .dark .bg-destructive { background-color: oklch(0.55 0.2 25); }
+}
+
+/* A clearly visible, easy-to-grab scrollbar for lists and tables that scroll inside themselves. */
+.scroll-panel {
+  scrollbar-width: auto;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 70%, transparent) var(--muted);
+  scrollbar-gutter: stable;
+}
+.scroll-panel::-webkit-scrollbar { width: 12px; height: 12px; }
+.scroll-panel::-webkit-scrollbar-track { background: var(--muted); border-radius: 9999px; }
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  border: 3px solid var(--muted);
+  border-radius: 9999px;
+}
+.scroll-panel::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* English site («الترجمة» → English): the main menu keeps one size for every name (14px, like the
+   Arabic menu), stays on one line where it fits, and only on narrower screens wraps a long name onto
+   a balanced second line, whole words only. */
+html[data-page-lang="en"] [data-main-nav] {
+  gap: 0.125rem;
+}
+html[data-page-lang="en"] [data-nav-link] {
+  font-size: 0.875rem;
+  line-height: 1.25;
+  padding-inline: 0.375rem;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+@media (min-width: 1280px) {
+  html[data-page-lang="en"] [data-nav-link] {
+    white-space: nowrap;
+    padding-inline: 0.625rem;
+  }
+}
+/* The college name beside the emblem, in English: two tidy lines inside the bar (the Arabic name is
+   left as it is). */
+html[data-page-lang="en"] [data-logo-text] > :first-child {
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  max-width: 11rem;
+  text-wrap: balance;
+}
+html[data-page-lang="en"] [data-logo-text] > :last-child {
+  white-space: nowrap;
+}
+
+/* A video shown on the whole screen («ملء الشاشة»): it fills the screen in its own shape. */
+[data-video-frame]:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  aspect-ratio: auto !important;
+  border-radius: 0;
+}

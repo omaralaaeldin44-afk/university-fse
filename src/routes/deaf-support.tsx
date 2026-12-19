@@ -1,0 +1,303 @@
+import { VideoFrame } from "@/components/site/VideoFrame";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, ClipboardList, Ear, Play, ScrollText, Send, ShieldCheck } from "lucide-react";
+import heroImg from "@/assets/deaf-support.jpg";
+import techImg from "@/assets/dept-tech.jpg";
+import artImg from "@/assets/dept-art.jpg";
+import newImg from "@/assets/new-students.jpg";
+import eduImg from "@/assets/dept-edu.jpg";
+import libraryImg from "@/assets/library.jpg";
+import { PageHero, SectionTitle } from "@/components/site/PageHero";
+import { Reveal, Stagger, StaggerItem } from "@/components/site/Reveal";
+import { signTerms } from "@/lib/site-data";
+import { getPublicSiteData, type SignVideoRow } from "@/lib/site.functions";
+import { mediaUrl } from "@/lib/media";
+import { SignSlotButton } from "@/components/site/SignSlotButton";
+import { pageVideoKey, targetVideoKey } from "@/lib/sign-pages";
+
+export const Route = createFileRoute("/deaf-support")({
+  staticData: { sitemap: true },
+  head: () => ({
+    meta: [
+      { title: "دعم الطلاب الصم وضعاف السمع | كلية التربية النوعية – جامعة الإسكندرية" },
+      { name: "description", content: "الأقسام التي تستقبل الطلاب الصم وضعاف السمع، القبول والدمج، فيديوهات لغة الإشارة المصرية، التنبيهات المرئية والتواصل الكتابي." },
+      { property: "og:title", content: "دعم الطلاب الصم وضعاف السمع" },
+      { property: "og:description", content: "لغة الإشارة المصرية، تنبيهات مرئية، وتواصل كتابي مع إدارة الكلية." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: DeafPage,
+});
+
+function DeafPage() {
+  return (
+    <>
+      <PageHero image={heroImg} eyebrow="أولوية الكلية" title="الطلاب الصم وضعاف السمع وطلاب الدمج" subtitle="محتوى مرئي واضح، لغة الإشارة المصرية، تنبيهات مرئية، وتواصل كتابي مباشر مع الإدارة." />
+      <SignVideos />
+      <WelcomingDepts />
+      <AdmissionRights />
+      <Glossary />
+      <WrittenContact />
+    </>
+  );
+}
+
+function WelcomingDepts() {
+  const depts = [
+    { slug: "educational-technology", name: "تكنولوجيا التعليم", img: techImg, d: "إنتاج الصور والفيديو والوسائط المتعددة — مجال بصري يناسب الطلاب الصم وضعاف السمع." },
+    { slug: "art-education", name: "التربية الفنية", img: artImg, d: "الرسم والنحت والخزف والأشغال الفنية — تعبير بصري وإبداع بلا حدود." },
+  ];
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-20">
+      <SectionTitle eyebrow="الأقسام" title="أقسام تستقبل الطلاب الصم وضعاف السمع" />
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
+        {depts.map((d, i) => (
+          <Reveal key={d.slug} from={i ? "left" : "right"} className="relative">
+            <Link to="/departments/$slug" params={{ slug: d.slug }} className="group relative block h-96 overflow-hidden rounded-[2rem] shadow-lift">
+              <img src={d.img} alt={d.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
+              <div className="absolute inset-0 bg-card-overlay" />
+              <div className="absolute bottom-0 p-8 text-primary-foreground">
+                <span className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground"><Ear className="size-3.5" /> متاح للصم وضعاف السمع</span>
+                <h3 className="mt-3 text-3xl font-bold">{d.name}</h3>
+                <p className="mt-2 text-primary-foreground/85">{d.d}</p>
+              </div>
+            </Link>
+            {/* The department's sign-language video: «شاهد الترجمة الإشارية ▶» at the top left of the picture
+                (beside the card link, not inside it), only when a video is saved. */}
+            <SignSlotButton
+              text={d.name}
+              label={`شرح قسم ${d.name}`}
+              extraKeys={[targetVideoKey("/departments", d.name), pageVideoKey(`/departments/${d.slug}`)]}
+              className="absolute left-4 top-4 z-10"
+            />
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function AdmissionRights() {
+  const blocks = [
+    { icon: ClipboardList, t: "شروط القبول وإجراءات التقديم", items: ["التقديم عبر مكتب التنسيق وفق قواعد العام الجامعي.", "تقديم المستندات الطبية المعتمدة لإثبات الإعاقة السمعية.", "التوجه لشؤون الطلاب لاستكمال ملف الدمج."] },
+    { icon: ShieldCheck, t: "الحقوق والتسهيلات التعليمية", items: ["إتاحة المحتوى مكتوباً ومرئياً.", "التنبيهات والإعلانات المرئية.", "التواصل الكتابي مع الإدارة وأعضاء هيئة التدريس."] },
+    { icon: ScrollText, t: "إجراءات الدمج", items: ["تسجيل الطالب ضمن طلاب الدمج بشؤون الطلاب.", "التنسيق مع القسم العلمي المختص.", "متابعة الطالب خلال الفرق الدراسية."] },
+  ];
+  return (
+    <section className="relative overflow-hidden bg-ink py-20 text-ink-foreground">
+      <div className="pattern-arabesque absolute inset-0 opacity-30" />
+      <div className="relative mx-auto max-w-7xl px-4">
+        <h2 className="text-4xl font-bold">القبول والحقوق <span className="text-gradient-gold">والدمج</span></h2>
+        <p className="mt-4 max-w-3xl rounded-2xl border border-alert/60 bg-alert/15 p-4 text-sm">
+          ملاحظة: البنود التالية إطار عام في انتظار الاعتماد الرسمي من إدارة الكلية، وتُحدَّث وفق القرارات الرسمية. للتأكيد تواصل مع شؤون الطلاب.
+        </p>
+        <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
+          {blocks.map((b) => (
+            <StaggerItem key={b.t}>
+              <motion.div whileHover={{ y: -8 }} className="h-full rounded-3xl border border-ink-foreground/10 bg-ink-foreground/5 p-7 backdrop-blur">
+                <b.icon className="size-10 text-gold" />
+                <h3 className="mt-4 text-xl font-bold">{b.t}</h3>
+                <ul className="mt-4 space-y-3 text-sm text-ink-foreground/80">
+                  {b.items.map((i) => <li key={i} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold" />{i}</li>)}
+                </ul>
+              </motion.div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function SignVideos() {
+  const [videos, setVideos] = useState<Record<string, SignVideoRow>>({});
+  // The video plays inside its own card; only one card plays at a time.
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const slots = [
+    { img: newImg, key: "deaf-support:sign-card:0" },
+    { img: eduImg, key: "deaf-support:sign-card:1" },
+    { img: libraryImg, key: "deaf-support:sign-card:2" },
+    { img: techImg, key: "deaf-support:sign-card:3" },
+  ];
+
+  useEffect(() => {
+    let cancelled = false;
+    getPublicSiteData()
+      .then((data) => {
+        if (!cancelled) setVideos(data.videos);
+      })
+      .catch((error) => console.error("تعذر تحميل فيديوهات لغة الإشارة", error));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!activeKey) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveKey(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeKey]);
+
+  // Only display completed uploads. Legacy uploads receive their original image as a fallback.
+  const savedVideos = Object.entries(videos)
+    .filter(([key, video]) =>
+      Boolean(video.video_path) && (
+        video.page === "/deaf-support" ||
+        video.page === "deaf-support" ||
+        key.startsWith("deaf-support:") ||
+        key.startsWith("/deaf-support:")
+      )
+    )
+    .sort((a, b) => a[1].label.localeCompare(b[1].label, "ar"));
+
+  return (
+    <>
+      <section className="mx-auto max-w-7xl px-4 py-20">
+        <SectionTitle
+          eyebrow="فيديوهات مترجمة"
+          title="الطلاب الصم وضعاف السمع وطلاب الدمج"
+          subtitle="شاهد شروحات الكلمات والجمل بلغة الإشارة المصرية."
+        />
+        <h2 className="mt-10 text-2xl font-bold text-primary">فيديوهات لغة الإشارة</h2>
+
+        {savedVideos.length > 0 ? (
+          <Stagger className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {savedVideos.map(([videoKey, video]) => {
+              const slotIndex = slots.findIndex((slot) => slot.key === videoKey);
+              const thumbnail = video.thumbnail_path
+                ? mediaUrl("site-media", video.thumbnail_path)
+                : (slots[slotIndex >= 0 ? slotIndex : 0]?.img ?? newImg);
+              const playing = activeKey === videoKey && Boolean(video.video_path);
+              return (
+                <StaggerItem key={videoKey}>
+                  <article className="group h-full overflow-hidden rounded-3xl border border-border bg-white text-slate-900 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift dark:bg-card dark:text-foreground">
+                    <div className="relative aspect-video overflow-hidden bg-muted">
+                      {playing && video.video_path ? (
+                        <VideoFrame
+                          key={video.video_path}
+                          src={mediaUrl("sign-videos", video.video_path)}
+                          poster={thumbnail}
+                          controls
+                          autoPlay
+                          playsInline
+                          preload="metadata"
+                          fill
+                        />
+                      ) : (
+                      <>
+                      <img
+                        src={thumbnail}
+                        alt={video.label || "فيديو لغة الإشارة"}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      {/* The yellow ▶ (and the whole picture) plays the video, like «مشاهدة الفيديو». */}
+                      <button
+                        type="button"
+                        onClick={() => setActiveKey(videoKey)}
+                        aria-label={`تشغيل ${video.label || "فيديو لغة الإشارة"}`}
+                        data-play-overlay
+                        className="absolute inset-0 grid cursor-pointer place-items-center bg-black/10 transition hover:bg-black/20 focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold"
+                      >
+                        <span className="grid size-16 place-items-center rounded-full border border-white/80 bg-gold text-gold-foreground shadow-xl transition group-hover:scale-110">
+                          <Play className="size-7 fill-current" aria-hidden="true" />
+                        </span>
+                      </button>
+                      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm">
+                        لغة الإشارة المصرية
+                      </span>
+                      </>
+                      )}
+                    </div>
+                    <div className="flex h-full flex-col p-5">
+                      <h3 className="line-clamp-2 text-xl font-bold leading-relaxed text-slate-900 dark:text-foreground">
+                        {video.label || "شرح بلغة الإشارة"}
+                      </h3>
+                      <p className="mt-2 text-sm text-slate-600 dark:text-muted-foreground">
+                        فيديو تعليمي محفوظ
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveKey(playing ? null : videoKey)}
+                        aria-pressed={playing}
+                        className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 font-bold text-gold-foreground shadow-sm transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                        aria-label={`${playing ? "إخفاء" : "مشاهدة"} ${video.label || "فيديو لغة الإشارة"}`}
+                      >
+                        <Play className="size-5 fill-current" />
+                        {playing ? "إخفاء الفيديو" : "مشاهدة الفيديو"}
+                      </button>
+                    </div>
+                  </article>
+                </StaggerItem>
+              );
+            })}
+          </Stagger>
+        ) : (
+          <div className="mt-6 rounded-3xl border border-dashed border-border bg-card p-10 text-center">
+            <Play className="mx-auto size-10 text-gold" />
+            <p className="mt-3 font-bold text-foreground">ستظهر فيديوهات لغة الإشارة هنا بعد حفظها من الإدارة</p>
+            <p className="mt-1 text-sm text-muted-foreground">المحتوى المنشور فقط هو الذي يظهر للطلاب والزوار.</p>
+          </div>
+        )}
+      </section>
+
+    </>
+  );
+}
+function Glossary() {
+  const [flipped, setFlipped] = useState<string | null>(null);
+  return (
+    <section className="bg-secondary py-20">
+      <div className="mx-auto max-w-7xl px-4">
+        <SectionTitle eyebrow="قاموس" title="مكتبة المصطلحات الجامعية" subtitle="اضغط على البطاقة لترى معنى المصطلح. ستُضاف إشارة كل مصطلح بالفيديو." />
+        <Stagger className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4" gap={0.06}>
+          {signTerms.map((t) => {
+            const on = flipped === t.term;
+            return (
+              <StaggerItem key={t.term}>
+                <div className="relative">
+                  <button onClick={() => setFlipped(on ? null : t.term)} className="relative h-40 w-full [perspective:1000px]" aria-pressed={on}>
+                    <motion.div animate={{ rotateY: on ? 180 : 0 }} transition={{ duration: 0.6 }} className="relative h-full w-full [transform-style:preserve-3d]">
+                      <div className="absolute inset-0 grid place-items-center rounded-2xl bg-card p-4 text-xl font-bold text-primary shadow-soft [backface-visibility:hidden]">{t.term}</div>
+                      <div className="absolute inset-0 grid place-items-center rounded-2xl bg-gradient-sea p-4 text-center text-sm text-primary-foreground shadow-lift [backface-visibility:hidden] [transform:rotateY(180deg)]">{t.hint}</div>
+                    </motion.div>
+                  </button>
+                  {/* The term's own sign-language video, in the card's corner (not over its name). */}
+                  <SignSlotButton text={t.term} label={`شرح مصطلح «${t.term}»`} matchLabels className="absolute left-2 top-2 z-10" />
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function WrittenContact() {
+  return (
+    <section className="px-4 pb-24 pt-20">
+      <Reveal from="zoom" className="mx-auto max-w-3xl rounded-[2rem] border border-border bg-card p-8 shadow-lift md:p-12">
+        <Send className="size-12 text-terracotta" />
+        <h2 className="mt-4 text-3xl font-bold text-primary">تواصل كتابيًا مع إدارة الكلية</h2>
+        <p className="mt-2 text-muted-foreground">
+          أرسل شكوى أو اقتراحًا من بوابة الطالب ليصل مباشرة إلى صندوق وارد الإدارة. يمكنك إرفاق صور،
+          ومتابعة حالة الرسالة وقراءة رد الإدارة من حسابك.
+        </p>
+        <Link
+          to="/student"
+          className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          <Send className="size-4" />
+          فتح صندوق الشكاوى والاقتراحات
+        </Link>
+      </Reveal>
+    </section>
+  );
+}
